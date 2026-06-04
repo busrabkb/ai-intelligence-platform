@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ai_radar
+    username: ai_radar_user
+    password: ai_radar_password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+
+app:
+  security:
+    api-key:
+      enabled: true
+    cors:
+      allowed-origins: http://localhost:5173
+    rate-limit:
+      enabled: true
+      requests-per-minute: 300
+  scheduler:
+    enabled: true
+    news-fetch-cron: "0 */10 * * * *"

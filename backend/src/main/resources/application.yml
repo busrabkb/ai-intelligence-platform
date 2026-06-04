@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: ai-news-radar-backend
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  jpa:
+    open-in-view: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.aiintelligence.radar: INFO
+
+app:
+  constants:
+    platform: AI_INTELLIGENCE_PLATFORM
+  security:
+    api-key:
+      enabled: true
+      header-name: X-API-KEY
+      value: ${APP_SECURITY_API_KEY:change-me-in-prod}
+    cors:
+      allowed-origins: ${APP_SECURITY_ALLOWED_ORIGINS:http://localhost:5173}
+    rate-limit:
+      enabled: true
+      requests-per-minute: 120
+  scheduler:
+    enabled: true
+  rss:
+    feeds:
+      - name: OpenAI Blog
+        url: https://openai.com/news/rss.xml
+        sourcePlatform: OPENAI_BLOG
+      - name: Google AI Blog
+        url: https://blog.google/technology/ai/rss/
+        sourcePlatform: GOOGLE_AI
+      - name: Hugging Face Blog
+        url: https://huggingface.co/blog/feed.xml
+        sourcePlatform: HUGGING_FACE
+      - name: DeepLearning.AI
+        url: https://www.deeplearning.ai/the-batch/feed/
+        sourcePlatform: DEEP_LEARNING_AI

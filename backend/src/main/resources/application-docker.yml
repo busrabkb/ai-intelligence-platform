@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://postgres-db:5432/ai_radar}
+    username: ${SPRING_DATASOURCE_USERNAME:ai_radar_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:ai_radar_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+app:
+  security:
+    api-key:
+      enabled: true
+    cors:
+      allowed-origins: ${APP_SECURITY_ALLOWED_ORIGINS:http://localhost:5173}
+    rate-limit:
+      enabled: true
+      requests-per-minute: ${APP_SECURITY_RATE_LIMIT_RPM:1200}
+  scheduler:
+    enabled: true
+    news-fetch-cron: "0 0 */3 * * *"
